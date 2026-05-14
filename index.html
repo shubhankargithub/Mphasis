@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shubhankar Chavan - Cloud Security Engineer Application | Mphasis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --mphasis-blue: #1195D3;
+            --mphasis-dark-blue: #0d6a9e;
+            --mphasis-navy: #001a33;
+            --mphasis-grey: #6c7071;
+            --mphasis-black: #010000;
+            --accent-cyan: #00d4ff;
+            --accent-lime: #39ff14;
+            --bg-light: #f5f7fa;
+            --bg-lighter: #ffffff;
+            --text-dark: #1a1a2e;
+            --text-grey: #64748b;
+            --shadow-sm: 0 2px 8px rgba(17, 149, 211, 0.1);
+            --shadow-md: 0 8px 24px rgba(17, 149, 211, 0.15);
+            --shadow-lg: 0 16px 48px rgba(17, 149, 211, 0.2);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f0f7 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--mphasis-navy) 0%, var(--mphasis-black) 100%);
+            color: var(--bg-lighter);
+            padding: 2rem 2rem;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid var(--mphasis-blue);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(17, 149, 211, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: floatAnimation 8s ease-in-out infinite;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(17, 149, 211, 0.03) 2px,
+                    rgba(17, 149, 211, 0.03) 4px
+                );
+            pointer-events: none;
+        }
+
+        @keyframes floatAnimation {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-container {
+            flex-shrink: 0;
+        }
+
+        .logo {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, var(--mphasis-blue) 0%, var(--mphasis-dark-blue) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 36px;
+            color: var(--bg-lighter);
+            box-shadow: 0 0 30px rgba(17, 149, 211, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translate(-100%, -100%); }
+            100% { transform: translate(100%, 100%); }
+        }
+
+        .header-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-text h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+            letter-spacing: -0.8px;
+            background: linear-gradient(135deg, var(--bg-lighter) 0%, var(--accent-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-text p {
+            font-size: 1rem;
+            color: #b0c4d4;
+            margin: 0.3rem 0;
+            font-weight: 500;
+        }
+
+        .header-accent {
+            color: var(--accent-cyan);
+            font-weight: 700;
+        }
+
+        .meta-info {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .meta-item strong {
+            color: var(--accent-cyan);
+            font-weight: 700;
+        }
+
+        .meta-item span {
+            color: #a0b9cc;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--mphasis-blue) 0%, var(--mphasis-dark-blue) 100%);
+            color: var(--bg-lighter);
+            padding: 5rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(57, 255, 20, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-linear-gradient(
+                    45deg,
+                    transparent,
+                    transparent 10px,
+                    rgba(255, 255, 255, 0.02) 10px,
+                    rgba(255, 255, 255, 0.02) 20px
+                );
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            animation: slideInDown 0.8s ease-out;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.8rem;
+            margin-bottom: 1.2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.95);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent-cyan);
+            color: var(--mphasis-navy);
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            margin-top: 1.5rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 24px rgba(0, 212, 255, 0.3);
+            border: none;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 212, 255, 0.5);
+            background: #00e6ff;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 3.5rem auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            margin-bottom: 4rem;
+            animation: fadeInUp 0.7s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--mphasis-blue);
+        }
+
+        .section-header h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            color: var(--text-dark);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .section-icon {
+            width: 12px;
+            height: 12px;
+            background: linear-gradient(135deg, var(--mphasis-blue), var(--accent-cyan));
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(17, 149, 211, 0.7); }
+            50% { box-shadow: 0 0 0 10px rgba(17, 149, 211, 0); }
+        }
+
+        /* Letter Content */
+        .letter-content {
+            background: var(--bg-lighter);
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            line-height: 1.8;
+            border-left: 5px solid var(--mphasis-blue);
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .salutation {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--mphasis-blue);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .letter-content p {
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            text-align: justify;
+            font-size: 0.98rem;
+        }
+
+        .letter-content strong {
+            color: var(--mphasis-blue);
+            font-weight: 700;
+        }
+
+        .letter-content ul {
+            margin: 1.5rem 0 1.5rem 2rem;
+            list-style: none;
+            padding: 0;
+        }
+
+        .letter-content li {
+            margin: 0.8rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-dark);
+        }
+
+        .letter-content li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--mphasis-blue);
+            font-weight: 700;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 0;
+        }
+
+        .skill-card {
+            background: linear-gradient(135deg, var(--bg-lighter) 0%, #f8fbfd 100%);
+            padding: 2.5rem 2rem;
+            border-radius: 12px;
+            border: 2px solid #e0eef9;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--mphasis-blue), var(--accent-cyan));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .skill-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 100% 0%, rgba(17, 149, 211, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .skill-card:hover {
+            border-color: var(--mphasis-blue);
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-lg);
+            background: linear-gradient(135deg, #ffffff 0%, #f0f8ff 100%);
+        }
+
+        .skill-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .skill-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--mphasis-blue), var(--mphasis-dark-blue));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 1.2rem;
+            color: var(--bg-lighter);
+            box-shadow: 0 4px 12px rgba(17, 149, 211, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .skill-card h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            margin-bottom: 0.7rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .skill-card p {
+            font-size: 0.95rem;
+            color: var(--text-grey);
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Commitment Section */
+        .commitment-box {
+            background: linear-gradient(135deg, var(--mphasis-navy) 0%, var(--mphasis-black) 100%);
+            color: var(--bg-lighter);
+            padding: 4rem 3rem;
+            border-radius: 12px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 2px solid rgba(17, 149, 211, 0.3);
+        }
+
+        .commitment-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(17, 149, 211, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .commitment-box::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .commitment-box h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.6rem;
+            margin-bottom: 1.2rem;
+            position: relative;
+            z-index: 1;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .commitment-box p {
+            font-size: 1.05rem;
+            color: #c0d9e8;
+            position: relative;
+            z-index: 1;
+            line-height: 1.8;
+        }
+
+        .commitment-accent {
+            color: var(--accent-cyan);
+            font-weight: 800;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--bg-lighter);
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            border-top: 5px solid var(--mphasis-blue);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+            padding: 1.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            background: #f8fbfd;
+            border-left: 3px solid transparent;
+        }
+
+        .contact-item:hover {
+            background: linear-gradient(135deg, #f0f8ff 0%, #e8f4ff 100%);
+            transform: translateX(8px);
+            border-left-color: var(--mphasis-blue);
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--mphasis-blue), var(--mphasis-dark-blue));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg-lighter);
+            font-size: 20px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(17, 149, 211, 0.2);
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-label {
+            font-size: 0.75rem;
+            color: var(--text-grey);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-info a {
+            color: var(--mphasis-blue);
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            display: block;
+            word-break: break-all;
+            font-size: 0.95rem;
+        }
+
+        .contact-info a:hover {
+            color: var(--mphasis-dark-blue);
+            text-decoration: underline;
+        }
+
+        /* Closing Statement */
+        .closing-statement {
+            background: linear-gradient(135deg, var(--mphasis-blue) 0%, var(--accent-cyan) 100%);
+            color: var(--bg-lighter);
+            padding: 4rem 3rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 4rem;
+            box-shadow: 0 20px 60px rgba(17, 149, 211, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .closing-statement::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(57, 255, 20, 0.05) 0%, transparent 50%);
+            animation: gradientShift 8s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(50px, 50px); }
+        }
+
+        .closing-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            position: relative;
+            z-index: 1;
+            line-height: 1.6;
+            text-shadow: 2px 2px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .closing-text .company-name {
+            display: inline-block;
+            color: var(--mphasis-navy);
+            font-weight: 900;
+        }
+
+        .closing-text .domain {
+            display: inline-block;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-dark);
+            color: var(--bg-lighter);
+            text-align: center;
+            padding: 2.5rem;
+            margin-top: 5rem;
+            font-size: 0.9rem;
+        }
+
+        .footer p {
+            margin: 0.6rem 0;
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--mphasis-blue), transparent);
+            margin: 3.5rem 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1.2rem;
+                text-align: center;
+            }
+
+            .header-text h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero {
+                padding: 3rem 1.5rem;
+            }
+
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .letter-content {
+                padding: 2rem;
+            }
+
+            .letter-content p {
+                text-align: left;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .closing-text {
+                font-size: 1.4rem;
+            }
+
+            .section-header h3 {
+                font-size: 1.5rem;
+            }
+
+            .meta-info {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .commitment-box {
+                padding: 2.5rem 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                width: 70px;
+                height: 70px;
+                font-size: 28px;
+            }
+
+            .header-text h1 {
+                font-size: 1.2rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+                margin: 2rem auto;
+            }
+
+            .letter-content {
+                padding: 1.5rem;
+            }
+
+            .hero h2 {
+                font-size: 1.4rem;
+            }
+
+            .closing-text {
+                font-size: 1.1rem;
+            }
+
+            .section-header h3 {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* Utilities */
+        .text-center {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-container">
+                <div class="logo">M</div>
+            </div>
+            <div class="header-text">
+                <h1>MPHASIS</h1>
+                <p>Unleash the Next | Digital-First Solutions</p>
+                <div class="meta-info">
+                    <div class="meta-item">
+                        <strong>Role:</strong>
+                        <span>Security Analyst / Cloud Security Engineer</span>
+                    </div>
+                    <div class="meta-item">
+                        <strong>Location:</strong>
+                        <span>Pune, India</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Securing Cloud Innovation & Digital Transformation</h2>
+            <p>An application from a passionate cloud security professional committed to protecting next-generation digital infrastructure and enabling secure digital transformation</p>
+            <a href="mailto:careers@mphasis.com" class="cta-button">Get In Touch</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Introduction -->
+        <section>
+            <div class="letter-content">
+                <p class="salutation">Dear Hiring Team,</p>
+
+                <p>I am <span class="highlight-red">Shubhankar Chavan</span>, a security-driven IT professional from <span class="highlight-red">MIT-ADT University</span>, writing to express my strong interest in the <span class="highlight-red">Security Analyst / Cloud Security Engineer</span> position at Mphasis. Your organization's commitment to "Unleash the Next" through digital-first, cloud-native solutions resonates deeply with my passion for building secure, resilient, and innovative cloud architectures. I am excited to contribute my expertise in cloud security, SIEM platforms, IAM frameworks, and DevSecOps practices to protect Mphasis' digital transformation journey and your clients' critical assets.</p>
+
+                <p>Mphasis' position as a leader in digital consulting and cloud transformation demands uncompromising security excellence. Your focus on Front2Back™ Transformation, AI-driven solutions, and next-generation technologies requires a security-first mindset embedded at every stage of delivery. I am eager to be part of a team that secures the future of enterprise technology while enabling innovation at scale.</p>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Why Mphasis -->
+        <section>
+            <div class="section-header">
+                <div class="section-icon"></div>
+                <h3>Why Mphasis?</h3>
+            </div>
+            <div class="letter-content">
+                <p>Mphasis' leadership in cloud services, banking and financial services (BFSI) solutions, and digital transformation positions you at the forefront of enterprise security challenges. Your clients in BFSI, healthcare, manufacturing, and media face sophisticated, evolving cyber threats. I am drawn to Mphasis because:</p>
+                <ul>
+                    <li><strong>Cloud-Native Security Expertise:</strong> Your migration to cloud-first architectures (AWS, Azure, GCP) demands specialized knowledge in multi-cloud security, containerization, and serverless security—areas of deep interest for me.</li>
+                    <li><strong>BFSI Domain Criticality:</strong> Banking and financial services require the highest security standards. Protecting transaction integrity, customer data, and regulatory compliance (PCI-DSS, SOX) is mission-critical.</li>
+                    <li><strong>DevSecOps at Scale:</strong> Your CI/CD-driven delivery model requires embedded security practices. I'm passionate about shifting security left and enabling secure velocity.</li>
+                    <li><strong>Next-Gen Threat Landscape:</strong> AI, cloud, and automation introduce sophisticated attack vectors. Your innovation ecosystem demands proactive threat modeling and continuous security validation.</li>
+                    <li><strong>Global Impact:</strong> Mphasis' delivery centers span the globe, offering exposure to diverse security architectures, compliance frameworks, and enterprise risk management strategies.</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Core Competencies -->
+        <section>
+            <div class="section-header">
+                <div class="section-icon"></div>
+                <h3>My Core Competencies</h3>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">☁️</div>
+                    <h4>Cloud Security</h4>
+                    <p>AWS, Azure, and GCP security architecture, IAM policies, network segmentation, encryption, and cloud-native threat detection. Multi-cloud posture management and zero-trust implementations.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">📊</div>
+                    <h4>SIEM & Log Analysis</h4>
+                    <p>Security Information and Event Management platform expertise, real-time threat detection, log aggregation, security event correlation, and investigation workflows.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🔐</div>
+                    <h4>IAM & Access Control</h4>
+                    <p>Identity and Access Management strategies, authentication frameworks (MFA, SSO), role-based access control, privilege management, and identity governance.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🔄</div>
+                    <h4>DevSecOps</h4>
+                    <p>Secure CI/CD pipelines, container security, infrastructure-as-code security scanning, automated vulnerability management, and security-driven development practices.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🏦</div>
+                    <h4>BFSI Security Solutions</h4>
+                    <p>Banking-grade security practices, PCI-DSS compliance, fraud detection frameworks, regulatory reporting, and financial data protection strategies.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">⚠️</div>
+                    <h4>Risk & Compliance</h4>
+                    <p>Security risk assessment, vulnerability management, compliance frameworks (ISO 27001, SOC 2), incident response coordination, and security metrics.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Commitment -->
+        <section>
+            <div class="commitment-box">
+                <h4>My Commitment to Mphasis</h4>
+                <p>I am committed to <span class="commitment-accent">architecting and defending cloud-native solutions that enable Mphasis' clients to innovate securely and at scale</span>. I bring technical depth in modern security platforms combined with a collaborative mindset to embed security into every phase of digital transformation. Together, we can ensure Mphasis remains the trusted partner for secure, next-generation enterprise solutions.</p>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Contact Information -->
+        <section>
+            <div class="section-header">
+                <div class="section-icon"></div>
+                <h3>Let's Connect</h3>
+            </div>
+            <div class="contact-section">
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div class="contact-info">
+                            <div class="contact-label">Email</div>
+                            <a href="mailto:shubhankarchavan01@gmail.com">shubhankarchavan01@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <div class="contact-info">
+                            <div class="contact-label">Phone</div>
+                            <a href="tel:+919657526862">+91-9657526862</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">💼</div>
+                        <div class="contact-info">
+                            <div class="contact-label">LinkedIn</div>
+                            <a href="https://www.linkedin.com/in/shubhankarchavan/" target="_blank">shubhankarchavan</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">💻</div>
+                        <div class="contact-info">
+                            <div class="contact-label">GitHub</div>
+                            <a href="https://github.com/shubhankargithub" target="_blank">shubhankargithub</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">🌐</div>
+                        <div class="contact-info">
+                            <div class="contact-label">Portfolio</div>
+                            <a href="https://shubhankargithub.github.io/SHUBHANKAR/" target="_blank">View My Work</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">👤</div>
+                        <div class="contact-info">
+                            <div class="contact-label">Google Profile</div>
+                            <a href="http://g.co/kgs/Z9ug8w" target="_blank">View Profile</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 2.5rem; padding-top: 2rem; border-top: 2px solid #e0eef9; text-align: center;">
+                    <p style="color: var(--text-dark); font-size: 0.95rem; margin-bottom: 0.8rem; font-weight: 600;">
+                        <strong style="color: var(--mphasis-blue);">Official HR Email:</strong>
+                    </p>
+                    <a href="mailto:careers@mphasis.com" style="color: var(--mphasis-blue); text-decoration: none; font-weight: 700; font-size: 1rem;">careers@mphasis.com</a>
+                    <p style="color: var(--text-grey); font-size: 0.85rem; margin-top: 1rem;">
+                        <a href="https://in.indeed.com/cmp/Mphasis/jobs?q=cyber+security&l=Pune" target="_blank" style="color: var(--mphasis-blue); text-decoration: none;">View Mphasis Security Job Opportunities</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Closing Statement -->
+        <section class="closing-statement">
+            <p class="closing-text">
+                Wishing <span class="company-name">Mphasis</span> <span class="domain">continued success and leadership in secure, innovative digital transformation and cloud-native solutions.</span>
+            </p>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p><strong>Shubhankar Chavan</strong> | MIT-ADT University | Security Professional</p>
+        <p>This application demonstrates genuine passion for cloud security and commitment to Mphasis' mission.</p>
+        <p style="margin-top: 1.5rem; color: #888;">© 2025. Professional Application Document.</p>
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.7s ease-out, transform 0.7s ease-out';
+            observer.observe(el);
+        });
+
+        // Add subtle hover effects to skill cards
+        document.querySelectorAll('.skill-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-12px)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
